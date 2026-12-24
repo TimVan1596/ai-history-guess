@@ -1,0 +1,19 @@
+@media(min-width:550px){
+ header{height:49px;padding:0 3%;gap:10px}
+ header button{padding:5px 10px}
+ main{display:block;width:54%;margin:0 4%;padding:8px 0;min-height:0}
+ #welcome{text-align:left;margin:0}
+ h1{font-size:clamp(42px,8vw,64px);margin:10px 0}
+ #welcome p{font-size:14px;margin:8px 0}
+ #difficulty,#arena,#start-btn{margin:12px 0}
+ #difficulty button,#start-btn{padding:7px 0!important}
+ #mode{margin:9px 0}
+ main:has(#play:not([hidden])),main:has(#result-panel:not(.hidden)){width:83%;margin:auto}
+ #play,#result-panel{padding:14px 18px}
+ #history{height:clamp(95px,26vh,178px)}
+ #picks,.actions{margin:10px 0}
+ #guess-area{padding-top:8px}
+ #play button,#play input{padding:6px 9px}
+ .clue{margin:5px 0}
+ body:before{background:linear-gradient(90deg,#130f32ed,transparent)}
+}

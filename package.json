@@ -1,0 +1,16 @@
+{
+  "name": "ai-history-guess-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-hosted Chinese historical figure guessing game MVP",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test.js && node test-direct-guesses.js && node test-utools-results.js",
+    "build:offline": "node build-offline.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

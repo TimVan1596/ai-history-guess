@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>史谜 · 猜历史人物</title>
+<link rel="stylesheet" href="/styles.css">
+<body><canvas id="sky" aria-hidden="true"></canvas>
+<header><b><i>谜</i> 史 谜</b><button id="ai-status">DeepSeek</button><button id="stats">战绩</button><button onclick="document.querySelector('dialog').showModal()">？ 玩法</button></header>
+<main>
+<section id="welcome">
+<div class="tag">◆　千 年 之 谜　◆</div>
+<h1>猜历史人物</h1>
+<p>从春秋到现代，凭几条线索能猜出 TA 是谁？</p>
+<div id="arena"><button value="0" aria-pressed="true">单人</button><button value="1">对战 AI</button><button value="2">三人竞速</button></div>
+<div id="difficulty"><button value="easy">入门<small>25 问</small></button><button value="normal" aria-pressed="true">标准<small>20 问</small></button><button value="hard">进阶<small>15 问</small></button></div>
+<div id="mode"></div><button id="start-btn" class="btn-primary">▶　开始挑战</button>
+</section>
+<section id="play" hidden>
+<div class="row"><strong id="game-state"></strong><span>剩余 <b id="remaining"></b> 问</span></div>
+<div class="track"><div id="progress"></div></div>
+<div id="race" hidden></div><div id="history" aria-live="polite"></div>
+<form id="ask-form"><div id="picks"></div>
+<div class="row"><input id="question" maxlength="180" aria-label="提问" placeholder="TA 是唐朝人吗？" autocomplete="off"><button id="turn-label"></button></div></form>
+<div class="row actions"><button id="hint-btn">✦ 提示 <span id="hint-count"></span></button><button id="giveup-btn">放弃并揭晓</button></div>
+<div id="guess-area"><form id="guess-form" class="row"><input id="guess" aria-label="人物姓名" placeholder="最终答案 · 仅一次机会" autocomplete="off"><button class="btn-primary">提交猜测</button></form></div>
+</section>
+<section id="result-panel" class="hidden"></section>
+</main>
+<dialog><h2>玩法说明</h2><p>对战 AI 挑战墨客，三人竞速再加入擅长对半排除的神算。所有人猜同一人，每次有效提问各自走一步。AI 使用本地题库独立推理，不读取玩家提问。对战关闭提示。</p><p>提前猜中获胜。AI 锁定唯一候选后停止提问，立即提交正确姓名可打平。每局只有一次提交机会。</p>选择难度后，系统会抽取一位历史人物。入门限定经典人物。<p>逐个询问性别、朝代、身份，或点击快捷问题。题库模式只按档案匹配简单问题，AI 模式支持自由提问。</p>入门、标准、进阶分别提供 4、2、0 个快捷问题和 3、2、1 次提示。胜局基础分为 1000、1500、2000，每问扣 20 分，每次提示扣 150 分。无效问题不计次数。姓名或别名请在「最终答案」中提交，只有一次机会，答错即结束。<p><button onclick="this.closest('dialog').close()">知道了</button></p></dialog>
+<dialog id="settings"><form method="dialog"><button class="close">关闭</button></form>
+<h2>DeepSeek 裁判</h2><a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">获取 DeepSeek API Key ↗</a>
+<p id="info"></p>
+<form id="connect"><input id="key" type="password" autocomplete="off" placeholder="粘贴 sk-…"><button>启用</button></form>
+<p>长期使用可在项目 .env 文件设置 DEEPSEEK_API_KEY 并重启服务。</p></dialog>
+<dialog id="board"><form method="dialog"><button class="close">关闭</button></form><h2>本机战绩</h2><div id="records"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="/scene.js"></script><script src="/app.js" type="module"></script></body></html>

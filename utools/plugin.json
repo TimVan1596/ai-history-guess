@@ -1,0 +1,11 @@
+{
+  "main": "index.html",
+  "logo": "logo.png",
+  "preload": "preload/services.js",
+  "pluginSetting": {"height": 544},
+  "features": [{
+    "code": "history-guess",
+    "description": "从 99 位历史人物中推理身份，单人挑战或与 AI 同题竞速",
+    "cmds": ["猜历史人物", "史谜", "历史人物猜谜"]
+  }]
+}

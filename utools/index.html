@@ -1,0 +1,2777 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>史谜 · 猜历史人物</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#171329;color:#fff3da;font:16px system-ui;--gold:#ffda74}#sky,body:before{position:fixed;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated}body:before{content:"";background:linear-gradient(90deg,#130f32eb,#23143995 40%,transparent 65%);z-index:-1}
+header,.row,#difficulty{display:flex;align-items:center;gap:10px}header{height:80px;padding:0 5%;gap:18px}header b{margin-right:auto;font-size:22px}i,.result-symbol{display:inline-block;background:#cd4235;border:2px solid #ffca82;padding:2px 6px;transform:rotate(-6deg);font: bold 22px serif}#ai-status,small{font-size:13px}button,input{font:inherit;color:inherit;border-radius:7px;padding:10px 14px;border:1px solid #9385af;background:#292042;min-width:0}button{font-weight:700;cursor:pointer;box-shadow:0 4px #130e28;transition:.15s}button:hover:enabled{transform:translateY(-2px);border-color:var(--gold);filter:brightness(1.12)}button:active:enabled{transform:translateY(3px)}button:disabled{opacity:.55;cursor:default}
+main{width:min(46%,580px);margin-left:8%;min-height:calc(100svh - 110px);display:grid;align-items:center;padding:20px 0 40px}section{min-width:0;animation:appear .4s ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px)}}.tag{color:var(--gold);font-weight:bold;letter-spacing:3px}
+h1{font:900 min(8vw,99px)/1.12 STKaiti,KaiTi,serif;margin:22px 0;color:#fff1bf;text-shadow:0 4px #ba553a,0 8px #22132d,4px 8px #22132d}p{line-height:1.7}#welcome p{text-shadow:0 1px 4px black}
+#difficulty,#start-btn{width:min(100%,420px)}#difficulty{margin:36px 0 20px}#difficulty button{flex:1;font-size:18px;padding:12px 0}small{display:block;margin-top:4px;font-weight:500}button[aria-pressed=true]{background:#703344;color:#ffe493;border:2px solid var(--gold);padding:11px 0!important;box-shadow:0 4px #471d37,inset 0 0 0 3px #532338}
+.btn-primary,#turn-label{background:linear-gradient(#ffe48b,#ffae40);color:#451f24;border:2px solid #fff0ab;box-shadow:0 4px #ad4629,0 7px #24132e}#start-btn{font-size:22px;letter-spacing:4px;padding:15px}
+#play,#result-panel,dialog{background:#191534f5;color:inherit;border:2px solid #b88a65;box-shadow:0 8px #100c25,inset 0 0 0 5px #302345;padding:24px;border-radius:14px}dialog{max-width:min(90%,420px);line-height:1.7}dialog::backdrop{background:#100926bb}
+.row{justify-content:space-between}input{flex:1;background:#110e26}input::placeholder{color:#bcb2ce}.track{margin:12px 0;background:#403456}#progress{background:var(--gold);height:5px;transition:width .3s}#history{height:clamp(130px,30vh,330px);overflow:auto;overflow-wrap:anywhere}.turn{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff20}.turn-number,.explanation{color:#c6b9dc;font-size:14px}.answer-line{margin-top:5px}.verdict,.actions button:first-child,#remaining,.clue{color:var(--gold)}.verdict{margin-right:10px}.yes{color:#66e9c0}.no{color:#ff887c}.actions,#picks{margin:15px 0}.actions button,#picks button{font-size:13px;padding:7px 9px}#picks{display:flex;gap:6px;flex-wrap:wrap}#guess-area{border-top:1px solid #ffffff25;padding-top:16px}
+#result-panel{text-align:center}h3{font-size:26px;margin:10px}.reveal-facts{text-align:left;line-height:1.8;margin:20px 0}.hidden{display:none!important}#toast{position:fixed;bottom:4%;left:50%;transform:translateX(-50%);background:#110e26;padding:12px;border-radius:8px;opacity:0;pointer-events:none;width:max-content;max-width:90%}#toast.show{opacity:1}
+@media(max-aspect-ratio:15/13),(max-width:760px){body:before{background:linear-gradient(transparent 28%,#16102def 57%)}header{height:62px;gap:8px}header button{padding:6px}main{width:94%;margin:auto;min-height:0;display:block}#welcome{text-align:center;margin-top:33svh}#difficulty,#start-btn{margin:18px auto}h1{font-size:14vw;margin:12px 0}#welcome p{font-size:14px}#play{padding:14px}.row{gap:5px}.row button{padding:10px 8px}input{padding:11px 7px}}
+@media(max-aspect-ratio:15/13),(max-width:760px){#welcome{margin-top:calc(49svh - 82px)}body:before{background:linear-gradient(transparent 29%,#16102de8 50%)}}
+#mode{margin:0 0 18px;font-size:14px;color:#ffdfae}
+#board,#settings{width:min(510px,94vw);max-width:94vw;max-height:84svh;color:#fff3da;overflow-wrap:anywhere}
+.close{float:right;padding:5px 10px}
+dialog a,.earned,#records strong{color:var(--gold)}
+.earned,.locked{display:inline-block;padding:5px 10px;background:#302345;margin:3px;border-radius:5px}
+.locked{color:#afa7c0}
+#records h3{font-size:18px;margin-top:22px}
+details{border-top:1px solid #43395d;padding:10px 0}
+summary{cursor:pointer}#connect input{width:67%;margin-right:5px}
+.verdict{display:inline-block;padding:1px 8px;background:#ffffff11;border-radius:4px}
+#result-panel button{margin:5px}
+@media(max-width:520px){header{padding:0 3%;gap:5px}header b{font-size:15px}header button{font-size:12px}header i{font-size:16px}}
+#arena{display:flex;max-width:420px;gap:6px;margin-top:24px}
+#arena button{flex:1;font-size:14px;padding:9px 0!important}
+#difficulty{margin-top:14px}
+#race:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;color:#ffd78c;font-size:14px}
+#race span{background:#392853;padding:6px 10px;border-radius:6px}
+#race strong{color:#ffad8a;align-self:center}
+#result-panel details{text-align:left;font-size:14px}
+#picks:empty{display:none}
+@media(min-width:761px) and (max-height:720px){header{height:56px}main{padding:6px 0;min-height:calc(100svh - 60px)}h1{font-size:9vh;margin:10px 0}#history{height:24vh}}
+.source{display:inline-block;margin-left:6px;font-size:12px;font-weight:500;color:#c3bcdb;vertical-align:middle}
+.source-deepseek{color:#88dccd}
+.source-fallback{color:#ffca78}
+@media(min-width:550px){
+ header{height:49px;padding:0 3%;gap:10px}
+ header button{padding:5px 10px}
+ main{display:block;width:54%;margin:0 4%;padding:8px 0;min-height:0}
+ #welcome{text-align:left;margin:0}
+ h1{font-size:clamp(42px,8vw,64px);margin:10px 0}
+ #welcome p{font-size:14px;margin:8px 0}
+ #difficulty,#arena,#start-btn{margin:12px 0}
+ #difficulty button,#start-btn{padding:7px 0!important}
+ #mode{margin:9px 0}
+ main:has(#play:not([hidden])),main:has(#result-panel:not(.hidden)){width:83%;margin:auto}
+ #play,#result-panel{padding:14px 18px}
+ #history{height:clamp(95px,26vh,178px)}
+ #picks,.actions{margin:10px 0}
+ #guess-area{padding-top:8px}
+ #play button,#play input{padding:6px 9px}
+ .clue{margin:5px 0}
+ body:before{background:linear-gradient(90deg,#130f32ed,transparent)}
+}
+</style>
+<body><canvas id="sky" aria-hidden="true"></canvas>
+<header><b><i>谜</i> 史 谜</b><button id="ai-status">DeepSeek</button><button id="stats">战绩</button><button onclick="document.querySelector('dialog').showModal()">？ 玩法</button></header>
+<main>
+<section id="welcome">
+<div class="tag">◆　千 年 之 谜　◆</div>
+<h1>猜历史人物</h1>
+<p>从春秋到现代，凭几条线索能猜出 TA 是谁？</p>
+<div id="arena"><button value="0" aria-pressed="true">单人</button><button value="1">对战 AI</button><button value="2">三人竞速</button></div>
+<div id="difficulty"><button value="easy">入门<small>25 问</small></button><button value="normal" aria-pressed="true">标准<small>20 问</small></button><button value="hard">进阶<small>15 问</small></button></div>
+<div id="mode"></div><button id="start-btn" class="btn-primary">▶　开始挑战</button>
+</section>
+<section id="play" hidden>
+<div class="row"><strong id="game-state"></strong><span>剩余 <b id="remaining"></b> 问</span></div>
+<div class="track"><div id="progress"></div></div>
+<div id="race" hidden></div><div id="history" aria-live="polite"></div>
+<form id="ask-form"><div id="picks"></div>
+<div class="row"><input id="question" maxlength="180" aria-label="提问" placeholder="TA 是唐朝人吗？" autocomplete="off"><button id="turn-label"></button></div></form>
+<div class="row actions"><button id="hint-btn">✦ 提示 <span id="hint-count"></span></button><button id="giveup-btn">放弃并揭晓</button></div>
+<div id="guess-area"><form id="guess-form" class="row"><input id="guess" aria-label="人物姓名" placeholder="最终答案 · 仅一次机会" autocomplete="off"><button class="btn-primary">提交猜测</button></form></div>
+</section>
+<section id="result-panel" class="hidden"></section>
+</main>
+<dialog><h2>玩法说明</h2><p>对战 AI 挑战墨客，三人竞速再加入擅长对半排除的神算。所有人猜同一人，每次有效提问各自走一步。AI 使用本地题库独立推理，不读取玩家提问。对战关闭提示。</p><p>提前猜中获胜。AI 锁定唯一候选后停止提问，立即提交正确姓名可打平。每局只有一次提交机会。</p>选择难度后，系统会抽取一位历史人物。入门限定经典人物。<p>逐个询问性别、朝代、身份，或点击快捷问题。题库模式只按档案匹配简单问题，AI 模式支持自由提问。</p>入门、标准、进阶分别提供 4、2、0 个快捷问题和 3、2、1 次提示。胜局基础分为 1000、1500、2000，每问扣 20 分，每次提示扣 150 分。无效问题不计次数。姓名或别名请在「最终答案」中提交，只有一次机会，答错即结束。<p><button onclick="this.closest('dialog').close()">知道了</button></p></dialog>
+<dialog id="settings"><form method="dialog"><button class="close">关闭</button></form>
+<h2>DeepSeek 裁判</h2><a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">获取 DeepSeek API Key ↗</a>
+<p id="info"></p>
+<form id="connect"><input id="key" type="password" autocomplete="off" placeholder="粘贴 sk-…"><button>启用</button></form>
+<p>密钥仅在本次插件运行期间使用，结束运行后清除。</p></dialog>
+<dialog id="board"><form method="dialog"><button class="close">关闭</button></form><h2>本机战绩</h2><div id="records"></div></dialog>
+<div id="toast" role="status"></div>
+<script>(()=>{
+const canvas=document.querySelector('#sky'),c=canvas.getContext('2d')
+function draw(){
+const h=260,w=canvas.width=Math.round(innerWidth/innerHeight*h)
+canvas.height=h
+let seed=89
+const rand=()=> (seed=seed*16807%2147483647)/2147483647
+const box=(x,y,a,b,f)=>{c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),Math.ceil(a),Math.ceil(b))}
+const dark='#100f29',ink='#211839',gold='#ffcc77'
+const gradient=c.createLinearGradient(0,0,0,193)
+;['#211b52','#674592','#e86a84','#ffa465','#ffd881'].forEach((v,i)=>gradient.addColorStop(i/4,v))
+box(0,0,w,h,gradient)
+for(let i=0;i<w/3;i++)box(rand()*w,rand()*73,1,1,'#ffe6bc99')
+const x=Math.round(w*(matchMedia("(max-aspect-ratio:15/13), (max-width:760px)").matches?.5:.735)),y=matchMedia("(max-aspect-ratio:15/13), (max-width:760px)").matches?66:102
+for(let i=-43;i<=43;i++){let r=Math.round(Math.sqrt(1849-i*i));box(x-r,y+i,r*2,1,i<12?'#fff3bd':'#ffe498')}
+for(let i=0;i<44;i++){
+let a=rand()*w,b=45+rand()*98
+for(let j=0;j<6;j++)box(a+rand()*38,b-j,rand()*54,1,'#ffb58b55')
+}
+function hills(base,amp,color){
+let noise=0
+for(let i=0;i<w;i++){
+noise=noise*.94+rand()*3-1.5
+let top=base+amp*(Math.sin(i*.042+base)+.36*Math.sin(i*.115))+noise
+box(i,top,1,h,color)
+}}
+hills(152,17,'#b75470');hills(170,21,'#733e69')
+box(0,184,w,76,'#bf6078')
+for(let i=0;i<430;i++)box(rand()*w,184+rand()*51,rand()*24,1,'#ffac7180')
+function tower(a,b,n){
+box(a-1,b-19*n-12,2,20,ink)
+for(let j=0;j<n;j++){
+let r=16-j*2
+box(a-r,b-17,r*2,19,ink)
+for(let k=-r+3;k<r;k+=5)box(a+k,b-12,2,5,gold)
+for(let k=-r-9;k<=r+9;k++)box(a+k,b-15-Math.round(9*(1-Math.min(1,Math.abs(k)/r))**2)-Math.max(0,Math.abs(k)-r-4),1,4,ink)
+b-=18
+}}
+tower(Math.round(w*.94),175,4)
+hills(213,15,'#392553')
+for(let i=0;i<w;i++){
+let d=Math.abs(i-x)
+box(i,Math.min(252,190+Math.max(0,d-28)*.72)+rand()*4,1,80,dark)
+}
+function shape(points,f=dark){
+c.fillStyle=f;c.beginPath()
+for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1])
+c.closePath();c.fill()
+}
+c.save();c.translate(x,y+3)
+shape([-9,25,-20,5,30,65,33,72,27,69])
+shape([-7,27,12,22,28,35,50,39,39,41,22,38,13,34,27,48,55,56,29,55,3,42,-10,36],'#ac253b')
+shape([-6,27,12,22,28,34,50,39,27,37,11,29,-6,32],'#ff5336')
+shape([-8,10,8,10,6,24,15,32,19,52,12,48,21,74,10,71,15,89,8,89,0,66,-9,89,-17,89,-10,69,-25,76,-15,56,-23,59,-14,33,-6,24])
+shape([-24,16,-5,4,4,4,25,16,10,18,-16,18])
+shape([-24,15,-5,3,4,3,25,15,4,6,-5,6],'#733546')
+shape([-12,30,9,24,12,28,-9,35],'#ef4231')
+shape([-12,37,-7,34,-19,68,-13,50], '#523050')
+box(-8,48,18,3,'#913045')
+for(let j=0;j<6;j++){let a=-65+rand()*36,b=-23+rand()*32;shape([a,b,a+4,b+1,a+8,b-1,a+4,b+3],ink)}
+c.restore()
+}
+draw();addEventListener('resize',draw)
+})()
+;(()=>{
+function createGame(figures,randomUUID,judge,model,games=new Map()){
+const routes=new Map();
+
+const answerLabels = {
+  yes: '是', no: '不是', partial: '部分正确', uncertain: '存在争议', unknown: '资料不足', invalid: '问题不成立'
+};
+
+function publicFigure(f) {
+  return { name: f.name, era: f.era, roles: f.roles, facts: f.facts };
+}
+function normalize(s) { return String(s || '').toLowerCase().replace(/[\s··\-—_，。！？、,.!?：:；;“”"'（）()【】\[\]]/g, ''); }
+// Use the full roster, never the secret figure or the difficulty pool.
+function compact(text){
+  return text.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}\p{Cf}]/gu,'')
+}
+const identities=new Set(['诸葛孔明','诸葛武侯','曹孟德','刘玄德','孙仲谋','司马仲达'])
+for(const f of figures){
+  for(const name of [f.name,...(f.aliases||[])]){
+    identities.add(compact(name))
+    identities.add(compact(name.replace(/（(?:追尊|称誉)）$/,'')))
+  }
+}
+identities.delete('')
+const identityPattern=new RegExp([...identities].sort((a,b)=>b.length-a.length).join('|'),'gu')
+const identityIntro=new RegExp('^(?:'+[
+  '请问|我想问一下|我想问|我猜想|我猜|我认为|我觉得|难道|莫非|会不会|有没有可能|是否|是不是|不就是|不是|就是|可能|应该|到底|真的是|真的|其实|正是',
+  '名叫|叫做|又叫|叫作|本名|原名|别名|真名|姓名|名字|名讳|字号|别号|绰号|谥号|庙号|外号|别称|人称|号称|被称为|名为|又名|叫|名|字|号',
+  '正确答案|最终答案|答案|谜底|目标人物|历史人物|神秘人物|神秘人|这个人|那个人|这位人物|此人|这位|那位|这个|那个|人物|身份|ta|他|她|你|您|的|是|为|就|会|不|对|猜'
+].join('|')+')+','u')
+function isDirectGuess(question){
+  // Only match complete identity questions. Leave predicates such as
+  // “刘备的丞相” and “和曹操交过手” intact for the normal judge.
+  const text=compact(question).replace(identityPattern,'#')
+  if(!text.includes('#'))return false
+  const rest=text.replace(identityIntro,'')
+  return /^#(?:(?:还是|或者|或是|和|与|或|及|以及|就是|是)?#)*(?:之一|本人|中的一个|其中一位)?(?:就是|是不是|是)?(?:ta|他|她|你|此人|答案|谜底)?(?:对不对|对|没错|正确|是不是|是吗|不是吗)?[吗嘛么呢吧啊呀了]*$/u.test(rest)
+}
+
+// Only the referee evaluates the chosen predicate on the secret figure.
+function chooseMove(bot){
+  const pool=bot.pool
+  const tests=[]
+  function test(text,check){
+    const n=pool.filter(check).length
+    if(n&&n<pool.length)tests.push({text,check,balance:Math.min(n,pool.length-n)})
+  }
+  for(const era of timeline.slice(1)){
+    const i=timeline.indexOf(era)
+    test('早于'+era.split(' ')[0]+'？',f=>timeline.findIndex(a=>a.split(' ').includes(f.era))<i)
+  }
+  for(const r of new Set(pool.flatMap(x=>x.roles)))test('身份包含'+r+'？',f=>f.roles.includes(r))
+  test('是女性？',f=>f.gender==='女')
+  for(const n of new Set(pool.map(f=>f.name[0])))test('首字是'+n+'？',f=>f.name[0]===n)
+  tests.sort((a,b)=>b.balance-a.balance)
+  const pick=bot.style===0?tests.filter(t=>t.balance>=tests[0].balance*0.62).at(-1):tests[0]
+  return pick||{text:'是'+pool[0].name+'？',check:f=>f.name===pool[0].name}
+}
+function advance(g){
+  for(const bot of g.bots||[]){
+    if(bot.pool.length===1)continue
+    const move=chooseMove(bot)
+    const answer=move.check(g.figure)
+    bot.pool=bot.pool.filter(f=>move.check(f)===answer)
+    bot.trace.push(move.text+(answer?'是':'不是')+' · 剩 '+bot.pool.length+' 人')
+    if(bot.pool.length===1)g.locked=true
+  }
+}
+function safeHistory(g) {
+  const clean=({question,turn,verdict,hint,source})=>hint?{hint}:{
+    question,turn,verdict,source:['deepseek','local','fallback','remote'].includes(source)?source:'unknown'
+  }
+  const rivals=(g.bots||[]).map(b=>({name:b.name,left:b.pool.length,...(g.status==='finished'?{trace:b.trace}:{})}))
+  return { rivals,locked:!!g.locked,difficulty:g.difficulty, log:g.log.map(clean), questions:g.questions.map(clean), turns: g.turns, maxTurns: g.maxTurns, hintsUsed: g.hintsUsed, status: g.status };
+}
+function getGame(req, res) {
+  const g = games.get(req.body.gameId || req.params.id);
+  if (!g) { res.status(404).json({ error: '游戏不存在或已过期，请重新开始。' }); return null; }
+  if(g.pending){res.status(409).json({error:'上一问仍在判定'});return null}
+  return g;
+}
+
+routes.set('GET ' + '/api/config', (_req, res) => res.json({ aiConfigured: Boolean(judge), model: model, figureCount: figures.length }));
+
+routes.set('POST ' + '/api/new-game', (req, res) => {
+  const difficulty = ['easy', 'normal', 'hard'].includes(req.body.difficulty) ? req.body.difficulty : 'normal';
+  const pool = difficulty === 'easy' ? figures.filter(f => ['秦始皇','刘邦','曹操','刘备','诸葛亮','李世民','武则天','李白','岳飞','朱元璋','康熙帝','孙中山','鲁迅'].includes(f.name)) : figures;
+  const fresh=pool.filter(f=>!req.body.recent?.includes(f.name));
+  const choices=fresh.length?fresh:pool;
+  const figure=choices[Math.floor(Math.random()*choices.length)];
+  for(const [id,g] of games) if(g.status==='finished'||Date.now()-g.createdAt>86400000)games.delete(id);
+  const id = randomUUID();
+  const game = { id, figure, difficulty, questions: [], log: [], turns: 0, maxTurns: difficulty === 'easy' ? 25 : difficulty === 'hard' ? 15 : 20, hintsUsed: 0, status: 'playing', createdAt: Date.now() };
+  const count=[1,2].includes(req.body.rivals)?req.body.rivals:0;
+  game.bots=['墨客','神算'].slice(0,count).map((name,style)=>({name,style,pool,trace:[]}));
+  games.set(id, game);
+  res.json({ gameId: id, maxTurns: game.maxTurns, difficulty, aiConfigured: Boolean(judge), history: safeHistory(game) });
+});
+
+
+routes.set('POST /api/resume',(req,res)=>{
+  const g=getGame(req,res);
+  if(g)res.json(safeHistory(g));
+});
+
+const timeline=['春秋','战国','秦朝 秦末','西汉','新朝','东汉 东汉末年','曹魏 蜀汉 东吴','西晋','东晋','南北朝','隋朝','唐朝 武周','南唐','北宋','南宋','元朝','明朝 明末','清朝','近代中国','现代中国'];
+const bands={先秦:[0,1],秦汉:[2,5],汉朝:[3,5],三国:[6,6],宋朝:[13,14],明清:[16,17],近现代:[18,19]};
+function localAnswer(f,question){
+  const q=normalize(question).replace(/^(请问)?(ta|你|他|她|我|此人|这个人)?(是否|是不是)?(属于|生活在|主要活跃在|出生在|是|在|当过|做过)?(一位|一个|个)?/,'')
+    .replace(/[吗么嘛呢]$/,'').replace(/饿的$|的人$|的$/,'').replace(/时期$|(?<=朝|汉|代|国|魏|吴|周)人$/,'');
+  const role=({帝王:'皇帝',将军:'将领',大夫:'医学家',医生:'医学家'})[q]||q;
+  let yes;
+  if(/^(中华)?民国(时期)?$/.test(q)){
+    const years=(v)=>Number(String(v).match(/1[89]\d{2}/)?.[0])
+    yes=f.era==='近代中国'||(years(f.birth)<=1949&&years(f.death)>=1912)
+    if(!yes&&['清朝','现代中国'].includes(f.era)&&!years(f.death))return {verdict:'invalid'}
+    return {verdict:yes?'yes':'no'}
+  }
+  if(/^[男女](性|人|子|生)?$/.test(q))yes=f.gender===q[0];
+  else if(q==='文人')yes=f.roles.some(x=>/诗人|文学家|词人|作家/.test(x));
+  else if(q==='武将')yes=f.roles.some(x=>/将领|军事统帅/.test(x));
+  else if(figures.some(x=>x.roles.includes(role)))yes=f.roles.some(x=>x.startsWith(role));
+  else if(figures.some(x=>[x.name,...x.aliases||[]].includes(q)))yes=false;
+  else{
+    const when=q.match(/(以|之)?(前|后)$/);
+    const era=q.replace(/(以|之)?(前|后)$/,'').replace(/^([秦汉隋唐宋元明清])代?$/,'$1朝');
+    const index=timeline.findIndex(x=>x.split(' ').includes(f.era));
+    const pos=timeline.findIndex(x=>x.split(' ').includes(era));
+    const [lo,hi]=Object.hasOwn(bands,era)?bands[era]:[pos,pos];
+    if(lo<0||index<0||/出生在/.test(question))return {verdict:'invalid'};
+    yes=when?when[2]==='前'?index<lo:index>hi:index>=lo&&index<=hi;
+
+  }
+  return {verdict:yes?'yes':'no'};
+}
+routes.set('POST ' + '/api/ask', async (req, res) => {
+  const g = getGame(req, res); if (!g) return;
+  if (g.status !== 'playing') return res.status(400).json({ error: '本局已经结束，请开始新游戏。' });
+  const question = String(req.body.question || '').trim();
+  if (!question || question.length > 180) return res.status(400).json({ error: '请输入 1～180 个字的问题。' });
+  if (g.locked||g.turns >= g.maxTurns) return res.status(400).json({ error: '提问次数已用完，请猜测答案或结束本局。' });
+
+  const record=(result,source='local')=>{
+    const verdict=['yes','no'].includes(result.verdict)?result.verdict:'invalid'
+    const entry={question,verdict,source,turn:verdict==='invalid'?'—':++g.turns};
+    if(verdict!=='invalid'){g.questions.push(entry);advance(g)}
+    g.log.push(entry);
+    res.json({result:entry,history:safeHistory(g)});
+  };
+  if(/^(请问)?(ta|你|他|她|此人)?(是谁|叫什么名字|叫什么)$/.test(normalize(question)))
+    return record({verdict:'invalid'});
+  if (isDirectGuess(question)) {
+    const result={question,source:'local',verdict:'invalid',turn:'—',message:'猜姓名或别名请用「最终答案」提交。本次不计次数。'}
+    return res.json({result,history:safeHistory(g)})
+  }
+  const ai=judge||req.judge;
+  if(!ai)return record(localAnswer(g.figure,question));
+  g.pending=true;
+  let result;
+  try{
+    result=await ai(g.figure,question,g.questions);
+    if(typeof result?.verdict!=='string')throw new Error('无判定');
+  }catch{
+    return record(localAnswer(g.figure,question),'fallback');
+  }finally{g.pending=false}
+  // A remote invalid verdict is a completed decision, not a transport failure.
+  return record(result,ai.provider==='remote'?'remote':'deepseek');
+});
+
+routes.set('POST ' + '/api/guess', (req, res) => {
+  const g = getGame(req, res); if (!g) return;
+  if (g.status !== 'playing') return res.status(400).json({ error: '本局已经结束。' });
+  const guess = normalize(req.body.guess);
+  const accepted = [g.figure.name, ...(g.figure.aliases || [])].some(a => normalize(a) === guess);
+  g.status = 'finished';
+  g.won = accepted;
+  res.json({ correct: accepted, answer: g.figure.name, aliases: g.figure.aliases, reveal: publicFigure(g.figure), history: safeHistory(g), message: accepted ? '恭喜你，猜对了！' : `正确答案是：${g.figure.name}` });
+});
+
+routes.set('POST ' + '/api/hint', (req, res) => {
+  const g = getGame(req, res); if (!g) return;
+  if (g.status !== 'playing') return res.status(400).json({ error: '本局已经结束。' });
+  if(g.bots?.length)return res.status(400).json({error:'对战不提供提示'});
+  if (g.hintsUsed >= ({easy:3,normal:2,hard:1})[g.difficulty]) return res.status(400).json({ error: '本局提示已用完。' });
+  const f = g.figure; g.hintsUsed++;
+  const hints = [
+    `所处时代：${f.era}。`,
+    `主要身份：${f.roles.slice(0, 2).join('、')}。`,
+    `相关线索：${f.tags[0] || f.facts[0]}。`
+  ];
+  g.log.push({hint:hints[g.hintsUsed-1]});
+  res.json({ hint: hints[g.hintsUsed - 1], hintsUsed: g.hintsUsed, history: safeHistory(g) });
+});
+
+routes.set('POST ' + '/api/give-up', (req, res) => {
+  const g = getGame(req, res); if (!g) return;
+  if(g.status!=='playing')return res.status(400).json({error:'已结束'});
+  g.status = 'finished'; g.won = false;
+  res.json({ answer: g.figure.name, reveal: publicFigure(g.figure), history: safeHistory(g) });
+});
+
+
+return routes;
+}
+
+let uid=Date.now()
+const savedGames=new Map()
+try{const g=JSON.parse(window.historyStore.getItem('offlineGame'));if(g)savedGames.set(g.id,g)}catch{}
+const routes=createGame([
+  {
+    "id": "qin_shihuang",
+    "name": "秦始皇",
+    "aliases": [
+      "嬴政",
+      "秦王政"
+    ],
+    "era": "秦朝",
+    "period": "战国末年至秦朝",
+    "gender": "男",
+    "roles": [
+      "皇帝",
+      "政治家",
+      "军事统治者"
+    ],
+    "country": "秦国、秦朝",
+    "birth": "约公元前259年",
+    "death": "公元前210年",
+    "facts": [
+      "统一六国，建立秦朝",
+      "是中国历史上第一位皇帝",
+      "推行郡县制等制度",
+      "并非汉朝皇帝"
+    ],
+    "tags": [
+      "统一六国",
+      "焚书坑儒相关争议",
+      "秦朝建立者"
+    ]
+  },
+  {
+    "id": "liu_bang",
+    "name": "刘邦",
+    "aliases": [
+      "汉高祖",
+      "沛公"
+    ],
+    "era": "西汉",
+    "period": "秦末至西汉初年",
+    "gender": "男",
+    "roles": [
+      "皇帝",
+      "政治家",
+      "军事统帅"
+    ],
+    "country": "汉朝",
+    "birth": "公元前256年或前247年（存在记载争议）",
+    "death": "公元前195年",
+    "facts": [
+      "西汉开国皇帝",
+      "出身沛县",
+      "曾与项羽争夺天下",
+      "不是刘备"
+    ],
+    "tags": [
+      "汉朝建立者",
+      "楚汉战争"
+    ]
+  },
+  {
+    "id": "xiang_yu",
+    "name": "项羽",
+    "aliases": [
+      "西楚霸王",
+      "项王"
+    ],
+    "era": "秦末",
+    "period": "秦末至西汉初年",
+    "gender": "男",
+    "roles": [
+      "军事统帅",
+      "政治人物"
+    ],
+    "country": "西楚",
+    "birth": "公元前232年",
+    "death": "公元前202年",
+    "facts": [
+      "秦末重要军事领袖",
+      "与刘邦进行楚汉战争",
+      "垓下之战后自刎",
+      "不是皇帝（未正式称帝）"
+    ],
+    "tags": [
+      "楚汉战争",
+      "西楚霸王"
+    ]
+  },
+  {
+    "id": "han_wudi",
+    "name": "汉武帝",
+    "aliases": [
+      "刘彻"
+    ],
+    "era": "西汉",
+    "period": "西汉",
+    "gender": "男",
+    "roles": [
+      "皇帝",
+      "政治家",
+      "军事统治者"
+    ],
+    "country": "汉朝",
+    "birth": "公元前156年",
+    "death": "公元前87年",
+    "facts": [
+      "西汉第七位皇帝",
+      "加强中央集权",
+      "派张骞出使西域",
+      "在位期间对匈奴发动多次战争"
+    ],
+    "tags": [
+      "汉朝皇帝",
+      "丝绸之路"
+    ]
+  },
+  {
+    "id": "sima_qian",
+    "name": "司马迁",
+    "aliases": [
+      "太史公"
+    ],
+    "era": "西汉",
+    "period": "西汉",
+    "gender": "男",
+    "roles": [
+      "史学家",
+      "文学家",
+      "官员"
+    ],
+    "country": "汉朝",
+    "birth": "约公元前145年或前135年（有争议）",
+    "death": "约公元前86年（有争议）",
+    "facts": [
+      "著有《史记》",
+      "曾任太史令",
+      "遭受宫刑",
+      "不是司马懿"
+    ],
+    "tags": [
+      "史记",
+      "史学家"
+    ]
+  },
+  {
+    "id": "wang_mang",
+    "name": "王莽",
+    "aliases": [
+      "新朝建立者"
+    ],
+    "era": "新朝",
+    "period": "西汉末年至新朝",
+    "gender": "男",
+    "roles": [
+      "皇帝",
+      "政治改革者"
+    ],
+    "country": "新朝",
+    "birth": "公元前45年",
+    "death": "公元23年",
+    "facts": [
+      "建立新朝",
+      "推行托古改制",
+      "新朝取代西汉",
+      "在绿林、赤眉等起义中失势"
+    ],
+    "tags": [
+      "新朝",
+      "王田制"
+    ]
+  },
+  {
+    "id": "cao_cao",
+    "name": "曹操",
+    "aliases": [
+      "孟德",
+      "魏武帝（追尊）"
+    ],
+    "era": "东汉末年",
+    "period": "东汉末年至三国初年",
+    "gender": "男",
+    "roles": [
+      "政治家",
+      "军事家",
+      "文学家"
+    ],
+    "country": "曹魏政权（奠基者）",
+    "birth": "155年",
+    "death": "220年",
+    "facts": [
+      "东汉末年重要政治军事人物",
+      "挟天子以令诸侯",
+      "未在生前称帝",
+      "曹丕称帝后追尊为魏武帝"
+    ],
+    "tags": [
+      "建安文学",
+      "官渡之战",
+      "三国"
+    ]
+  },
+  {
+    "id": "liu_bei",
+    "name": "刘备",
+    "aliases": [
+      "玄德",
+      "汉昭烈帝"
+    ],
+    "era": "蜀汉",
+    "period": "东汉末年至三国时期",
+    "gender": "男",
+    "roles": [
+      "皇帝",
+      "政治家",
+      "军事统帅"
+    ],
+    "country": "蜀汉",
+    "birth": "161年",
+    "death": "223年",
+    "facts": [
+      "蜀汉开国皇帝",
+      "与关羽、张飞关系密切",
+      "三顾茅庐请诸葛亮出山是传统记载",
+      "曾参与赤壁之战后的荆州与益州争夺"
+    ],
+    "tags": [
+      "三国",
+      "蜀汉"
+    ]
+  },
+  {
+    "id": "zhuge_liang",
+    "name": "诸葛亮",
+    "aliases": [
+      "孔明",
+      "卧龙",
+      "武侯"
+    ],
+    "era": "蜀汉",
+    "period": "东汉末年至三国时期",
+    "gender": "男",
+    "roles": [
+      "政治家",
+      "军事家",
+      "丞相",
+      "发明家（传统说法）"
+    ],
+    "country": "蜀汉",
+    "birth": "181年",
+    "death": "234年",
+    "facts": [
+      "蜀汉丞相",
+      "辅佐刘备、刘禅",
+      "主持蜀汉政务并多次北伐",
+      "没有当过皇帝",
+      "字孔明，号卧龙"
+    ],
+    "tags": [
+      "三国",
+      "蜀汉丞相",
+      "出师表"
+    ]
+  },
+  {
+    "id": "sun_quan",
+    "name": "孙权",
+    "aliases": [
+      "仲谋",
+      "吴大帝"
+    ],
+    "era": "东吴",
+    "period": "东汉末年至三国时期",
+    "gender": "男",
+    "roles": [
+      "皇帝",
+      "政治家",
+      "军事统帅"
+    ],
+    "country": "东吴",
+    "birth": "182年",
+    "death": "252年",
+    "facts": [
+      "东吴建立者之一",
+      "在位期间称帝",
+      "与刘备联盟抗曹",
+      "赤壁之战时为江东统治者"
+    ],
+    "tags": [
+      "三国",
+      "东吴"
+    ]
+  },
+  {
+    "id": "sima_yi",
+    "name": "司马懿",
+    "aliases": [
+      "仲达"
+    ],
+    "era": "曹魏",
+    "period": "三国时期",
+    "gender": "男",
+    "roles": [
+      "政治家",
+      "军事家",
+      "权臣"
+    ],
+    "country": "曹魏（西晋奠基者）",
+    "birth": "179年",
+    "death": "251年",
+    "facts": [
+      "曹魏重要权臣和军事统帅",
+      "曾与诸葛亮对峙",
+      "发动高平陵之变的是其子司马师、司马昭相关集团由司马懿奠基",
+      "生前没有称帝"
+    ],
+    "tags": [
+      "三国",
+      "高平陵之变"
+    ]
+  },
+  {
+    "id": "wu_zetian",
+    "name": "武则天",
+    "aliases": [
+      "武曌",
+      "则天大圣皇帝"
+    ],
+    "era": "武周",
+    "period": "唐朝及武周时期",
+    "gender": "女",
+    "roles": [
+      "皇帝",
+      "政治家"
+    ],
+    "country": "唐朝、武周",
+    "birth": "624年",
+    "death": "705年",
+    "facts": [
+      "中国历史上唯一普遍公认的正统女皇帝",
+      "曾为唐高宗皇后",
+      "建立武周",
+      "统治时期重用科举人才"
+    ],
+    "tags": [
+      "女皇帝",
+      "武周"
+    ]
+  },
+  {
+    "id": "li_shimin",
+    "name": "李世民",
+    "aliases": [
+      "唐太宗",
+      "天可汗"
+    ],
+    "era": "唐朝",
+    "period": "隋末唐初至唐朝",
+    "gender": "男",
+    "roles": [
+      "皇帝",
+      "政治家",
+      "军事统帅"
+    ],
+    "country": "唐朝",
+    "birth": "598年",
+    "death": "649年",
+    "facts": [
+      "唐朝第二位皇帝",
+      "年号贞观",
+      "发动玄武门之变",
+      "开创贞观之治"
+    ],
+    "tags": [
+      "唐朝",
+      "贞观之治"
+    ]
+  },
+  {
+    "id": "li_bai",
+    "name": "李白",
+    "aliases": [
+      "太白",
+      "青莲居士",
+      "诗仙"
+    ],
+    "era": "唐朝",
+    "period": "唐朝",
+    "gender": "男",
+    "roles": [
+      "诗人",
+      "文学家"
+    ],
+    "country": "唐朝",
+    "birth": "701年",
+    "death": "762年",
+    "facts": [
+      "唐代著名诗人",
+      "有诗仙之称",
+      "代表作包括《将进酒》《蜀道难》",
+      "不是李商隐"
+    ],
+    "tags": [
+      "唐诗",
+      "诗仙"
+    ]
+  },
+  {
+    "id": "du_fu",
+    "name": "杜甫",
+    "aliases": [
+      "子美",
+      "少陵野老",
+      "诗圣"
+    ],
+    "era": "唐朝",
+    "period": "唐朝",
+    "gender": "男",
+    "roles": [
+      "诗人",
+      "文学家"
+    ],
+    "country": "唐朝",
+    "birth": "712年",
+    "death": "770年",
+    "facts": [
+      "唐代著名现实主义诗人",
+      "有诗圣之称",
+      "代表作包括《三吏》《三别》",
+      "与李白同时代"
+    ],
+    "tags": [
+      "唐诗",
+      "诗圣"
+    ]
+  },
+  {
+    "id": "yue_fei",
+    "name": "岳飞",
+    "aliases": [
+      "鹏举",
+      "岳武穆"
+    ],
+    "era": "南宋",
+    "period": "北宋末年至南宋",
+    "gender": "男",
+    "roles": [
+      "军事家",
+      "将领",
+      "民族英雄（传统评价）"
+    ],
+    "country": "南宋",
+    "birth": "1103年",
+    "death": "1142年",
+    "facts": [
+      "南宋抗金将领",
+      "与岳家军相关",
+      "被宋高宗朝廷以莫须有等传统说法描述的罪名处死",
+      "留下《满江红》（作者归属存在学术讨论）"
+    ],
+    "tags": [
+      "南宋",
+      "抗金"
+    ]
+  },
+  {
+    "id": "qin_hui",
+    "name": "秦桧",
+    "aliases": [
+      "会之"
+    ],
+    "era": "南宋",
+    "period": "南宋",
+    "gender": "男",
+    "roles": [
+      "宰相",
+      "政治人物"
+    ],
+    "country": "南宋",
+    "birth": "1090年",
+    "death": "1155年",
+    "facts": [
+      "南宋宰相",
+      "主张对金议和",
+      "与岳飞之死的历史评价密切相关",
+      "不是秦始皇"
+    ],
+    "tags": [
+      "南宋",
+      "宰相"
+    ]
+  },
+  {
+    "id": "zhu_xi",
+    "name": "朱熹",
+    "aliases": [
+      "元晦",
+      "晦庵",
+      "朱子"
+    ],
+    "era": "南宋",
+    "period": "南宋",
+    "gender": "男",
+    "roles": [
+      "思想家",
+      "哲学家",
+      "教育家"
+    ],
+    "country": "南宋",
+    "birth": "1130年",
+    "death": "1200年",
+    "facts": [
+      "宋代理学代表人物",
+      "集注《四书》影响深远",
+      "曾在白鹿洞书院讲学",
+      "不是朱元璋"
+    ],
+    "tags": [
+      "理学",
+      "四书"
+    ]
+  },
+  {
+    "id": "zhu_yuanzhang",
+    "name": "朱元璋",
+    "aliases": [
+      "明太祖",
+      "洪武帝"
+    ],
+    "era": "明朝",
+    "period": "元末明初",
+    "gender": "男",
+    "roles": [
+      "皇帝",
+      "政治家",
+      "军事统帅"
+    ],
+    "country": "明朝",
+    "birth": "1328年",
+    "death": "1398年",
+    "facts": [
+      "明朝开国皇帝",
+      "年号洪武",
+      "出身贫寒，曾参加红巾军",
+      "定都南京"
+    ],
+    "tags": [
+      "明朝",
+      "开国皇帝"
+    ]
+  },
+  {
+    "id": "zheng_he",
+    "name": "郑和",
+    "aliases": [
+      "三宝太监",
+      "马和"
+    ],
+    "era": "明朝",
+    "period": "明朝",
+    "gender": "男",
+    "roles": [
+      "航海家",
+      "外交使者",
+      "宦官"
+    ],
+    "country": "明朝",
+    "birth": "约1371年",
+    "death": "约1433年",
+    "facts": [
+      "率船队七下西洋",
+      "曾任明朝宫廷宦官",
+      "与永乐、宣德时期航海活动相关",
+      "不是郑成功"
+    ],
+    "tags": [
+      "郑和下西洋",
+      "航海"
+    ]
+  },
+  {
+    "id": "qi_jiguang",
+    "name": "戚继光",
+    "aliases": [
+      "元敬"
+    ],
+    "era": "明朝",
+    "period": "明朝",
+    "gender": "男",
+    "roles": [
+      "军事家",
+      "将领"
+    ],
+    "country": "明朝",
+    "birth": "1528年",
+    "death": "1588年",
+    "facts": [
+      "明朝抗倭名将",
+      "整练戚家军",
+      "著有《纪效新书》",
+      "曾在东南沿海抗倭"
+    ],
+    "tags": [
+      "抗倭",
+      "戚家军"
+    ]
+  },
+  {
+    "id": "li_zicheng",
+    "name": "李自成",
+    "aliases": [
+      "闯王"
+    ],
+    "era": "明末",
+    "period": "明末清初",
+    "gender": "男",
+    "roles": [
+      "农民起义领袖",
+      "军事统帅"
+    ],
+    "country": "大顺",
+    "birth": "1606年",
+    "death": "1645年（具体情况有争议）",
+    "facts": [
+      "领导明末农民起义",
+      "建立大顺政权",
+      "攻入北京，明朝灭亡",
+      "不是清朝皇帝"
+    ],
+    "tags": [
+      "明末农民起义",
+      "大顺"
+    ]
+  },
+  {
+    "id": "kangxi",
+    "name": "康熙帝",
+    "aliases": [
+      "爱新觉罗·玄烨",
+      "圣祖仁皇帝"
+    ],
+    "era": "清朝",
+    "period": "清朝",
+    "gender": "男",
+    "roles": [
+      "皇帝",
+      "政治统治者"
+    ],
+    "country": "清朝",
+    "birth": "1654年",
+    "death": "1722年",
+    "facts": [
+      "清朝第四位皇帝",
+      "在位时间很长",
+      "平定三藩之乱",
+      "组织编纂《康熙字典》"
+    ],
+    "tags": [
+      "清朝",
+      "康乾盛世"
+    ]
+  },
+  {
+    "id": "qianlong",
+    "name": "乾隆帝",
+    "aliases": [
+      "爱新觉罗·弘历",
+      "高宗纯皇帝"
+    ],
+    "era": "清朝",
+    "period": "清朝",
+    "gender": "男",
+    "roles": [
+      "皇帝",
+      "诗人（亦有相关创作）"
+    ],
+    "country": "清朝",
+    "birth": "1711年",
+    "death": "1799年",
+    "facts": [
+      "清朝第六位皇帝",
+      "在位六十年，之后做太上皇",
+      "编纂《四库全书》始于其统治时期",
+      "是康熙的孙子"
+    ],
+    "tags": [
+      "清朝",
+      "乾隆盛世"
+    ]
+  },
+  {
+    "id": "lin_zexu",
+    "name": "林则徐",
+    "aliases": [
+      "少穆",
+      "林文忠"
+    ],
+    "era": "清朝",
+    "period": "清朝",
+    "gender": "男",
+    "roles": [
+      "官员",
+      "政治家",
+      "民族英雄（传统评价）"
+    ],
+    "country": "清朝",
+    "birth": "1785年",
+    "death": "1850年",
+    "facts": [
+      "主持虎门销烟",
+      "清朝官员",
+      "曾被派往新疆",
+      "与第一次鸦片战争相关"
+    ],
+    "tags": [
+      "虎门销烟",
+      "晚清"
+    ]
+  },
+  {
+    "id": "hong_xiuquan",
+    "name": "洪秀全",
+    "aliases": [
+      "天王"
+    ],
+    "era": "清朝",
+    "period": "清朝",
+    "gender": "男",
+    "roles": [
+      "宗教及政治运动领袖",
+      "起义领袖"
+    ],
+    "country": "太平天国",
+    "birth": "1814年",
+    "death": "1864年",
+    "facts": [
+      "太平天国运动领导者",
+      "建立太平天国政权",
+      "定都天京（今南京）",
+      "与曾国藩湘军交战"
+    ],
+    "tags": [
+      "太平天国"
+    ]
+  },
+  {
+    "id": "zeng_guofan",
+    "name": "曾国藩",
+    "aliases": [
+      "涤生"
+    ],
+    "era": "清朝",
+    "period": "清朝",
+    "gender": "男",
+    "roles": [
+      "官员",
+      "军事统帅",
+      "思想人物"
+    ],
+    "country": "清朝",
+    "birth": "1811年",
+    "death": "1872年",
+    "facts": [
+      "创建并统率湘军的重要人物",
+      "参与镇压太平天国运动",
+      "曾任两江总督等职",
+      "与李鸿章有师生关系"
+    ],
+    "tags": [
+      "湘军",
+      "晚清"
+    ]
+  },
+  {
+    "id": "li_hongzhang",
+    "name": "李鸿章",
+    "aliases": [
+      "少荃"
+    ],
+    "era": "清朝",
+    "period": "清朝",
+    "gender": "男",
+    "roles": [
+      "官员",
+      "外交家",
+      "洋务运动代表人物"
+    ],
+    "country": "清朝",
+    "birth": "1823年",
+    "death": "1901年",
+    "facts": [
+      "晚清重臣",
+      "洋务运动重要代表人物",
+      "创办江南制造总局等洋务事业与其政治网络相关",
+      "参与签订多个晚清条约"
+    ],
+    "tags": [
+      "洋务运动",
+      "晚清"
+    ]
+  },
+  {
+    "id": "sun_yat_sen",
+    "name": "孙中山",
+    "aliases": [
+      "孙文",
+      "逸仙",
+      "中山先生"
+    ],
+    "era": "近代中国",
+    "period": "晚清至民国初年",
+    "gender": "男",
+    "roles": [
+      "革命家",
+      "政治家",
+      "中华民国临时大总统"
+    ],
+    "country": "中华民国",
+    "birth": "1866年",
+    "death": "1925年",
+    "facts": [
+      "辛亥革命重要领导者",
+      "中华民国临时大总统",
+      "提出三民主义",
+      "被尊称为国父（特定历史政治语境）"
+    ],
+    "tags": [
+      "辛亥革命",
+      "近代史"
+    ]
+  },
+  {
+    "id": "cai_yuanpei",
+    "name": "蔡元培",
+    "aliases": [
+      "鹤卿"
+    ],
+    "era": "近代中国",
+    "period": "清末民初至民国时期",
+    "gender": "男",
+    "roles": [
+      "教育家",
+      "思想家",
+      "革命家"
+    ],
+    "country": "中国",
+    "birth": "1868年",
+    "death": "1940年",
+    "facts": [
+      "曾任北京大学校长",
+      "倡导兼容并包",
+      "参与新文化运动时期教育改革",
+      "不是蔡伦"
+    ],
+    "tags": [
+      "北大",
+      "教育家"
+    ]
+  },
+  {
+    "id": "lu_xun",
+    "name": "鲁迅",
+    "aliases": [
+      "周树人",
+      "豫才"
+    ],
+    "era": "近代中国",
+    "period": "清末至民国时期",
+    "gender": "男",
+    "roles": [
+      "作家",
+      "思想家",
+      "文学家"
+    ],
+    "country": "中国",
+    "birth": "1881年",
+    "death": "1936年",
+    "facts": [
+      "原名周树人",
+      "著有《呐喊》《彷徨》",
+      "《狂人日记》是其代表作之一",
+      "曾学医，后弃医从文"
+    ],
+    "tags": [
+      "现代文学",
+      "作家"
+    ]
+  },
+  {
+    "id": "qian_xuesen",
+    "name": "钱学森",
+    "aliases": [
+      "中国航天之父（称誉）"
+    ],
+    "era": "现代中国",
+    "period": "20世纪",
+    "gender": "男",
+    "roles": [
+      "科学家",
+      "空气动力学家",
+      "航天工程专家"
+    ],
+    "country": "中国",
+    "birth": "1911年",
+    "death": "2009年",
+    "facts": [
+      "中国航天事业重要奠基人之一",
+      "曾在美国学习和工作，后回国",
+      "参与中国导弹和航天事业",
+      "不是钱三强"
+    ],
+    "tags": [
+      "航天",
+      "科学家"
+    ]
+  },
+  {
+    "id": "tu_youyou",
+    "name": "屠呦呦",
+    "aliases": [
+      "Tu Youyou"
+    ],
+    "era": "现代中国",
+    "period": "20世纪至21世纪",
+    "gender": "女",
+    "roles": [
+      "药学家",
+      "科学家"
+    ],
+    "country": "中国",
+    "birth": "1930年",
+    "death": "健在",
+    "facts": [
+      "发现青蒿素的重要科学家",
+      "2015年获诺贝尔生理学或医学奖",
+      "中国首位获得诺贝尔科学类奖项的本土科学家（常见表述）",
+      "研究领域与疟疾治疗相关"
+    ],
+    "tags": [
+      "青蒿素",
+      "诺贝尔奖"
+    ]
+  },
+  {
+    "name": "孔子",
+    "id": "cn34",
+    "aliases": [
+      "孔丘"
+    ],
+    "era": "春秋",
+    "period": "春秋",
+    "roles": [
+      "思想家",
+      "教育家"
+    ],
+    "facts": [
+      "创办私学",
+      "弟子及再传弟子编成《论语》"
+    ],
+    "tags": [
+      "弟子及再传弟子编成《论语》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "老子",
+    "id": "cn35",
+    "aliases": [
+      "李耳"
+    ],
+    "era": "春秋",
+    "period": "春秋",
+    "roles": [
+      "思想家"
+    ],
+    "facts": [
+      "道家代表人物",
+      "相传著有《道德经》"
+    ],
+    "tags": [
+      "相传著有《道德经》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "孙武",
+    "id": "cn36",
+    "aliases": [
+      "孙子"
+    ],
+    "era": "春秋",
+    "period": "春秋",
+    "roles": [
+      "军事家"
+    ],
+    "facts": [
+      "相传曾为吴国练兵",
+      "传世兵书《孙子兵法》"
+    ],
+    "tags": [
+      "传世兵书《孙子兵法》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "勾践",
+    "id": "cn37",
+    "aliases": [
+      "越王勾践"
+    ],
+    "era": "春秋",
+    "period": "春秋",
+    "roles": [
+      "君主"
+    ],
+    "facts": [
+      "曾败于吴国",
+      "后来灭吴"
+    ],
+    "tags": [
+      "后来灭吴"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "管仲",
+    "id": "cn38",
+    "aliases": [
+      "管夷吾"
+    ],
+    "era": "春秋",
+    "period": "春秋",
+    "roles": [
+      "政治家"
+    ],
+    "facts": [
+      "在齐国推行改革",
+      "辅佐齐桓公称霸"
+    ],
+    "tags": [
+      "辅佐齐桓公称霸"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "孟子",
+    "id": "cn39",
+    "aliases": [
+      "孟轲"
+    ],
+    "era": "战国",
+    "period": "战国",
+    "roles": [
+      "思想家"
+    ],
+    "facts": [
+      "儒家代表人物",
+      "主张性善"
+    ],
+    "tags": [
+      "主张性善"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "庄子",
+    "id": "cn40",
+    "aliases": [
+      "庄周"
+    ],
+    "era": "战国",
+    "period": "战国",
+    "roles": [
+      "思想家"
+    ],
+    "facts": [
+      "道家代表人物",
+      "蝴蝶入梦的寓言"
+    ],
+    "tags": [
+      "蝴蝶入梦的寓言"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "商鞅",
+    "id": "cn41",
+    "aliases": [
+      "卫鞅"
+    ],
+    "era": "战国",
+    "period": "战国",
+    "roles": [
+      "政治家"
+    ],
+    "facts": [
+      "在秦国主持变法",
+      "徙木立信"
+    ],
+    "tags": [
+      "徙木立信"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "屈原",
+    "id": "cn42",
+    "aliases": [
+      "屈平"
+    ],
+    "era": "战国",
+    "period": "战国",
+    "roles": [
+      "诗人"
+    ],
+    "facts": [
+      "楚国人",
+      "代表作《离骚》"
+    ],
+    "tags": [
+      "代表作《离骚》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "荀子",
+    "id": "cn43",
+    "aliases": [
+      "荀况"
+    ],
+    "era": "战国",
+    "period": "战国",
+    "roles": [
+      "思想家"
+    ],
+    "facts": [
+      "主张性恶",
+      "著有《劝学》"
+    ],
+    "tags": [
+      "著有《劝学》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "韩非",
+    "id": "cn44",
+    "aliases": [
+      "韩非子"
+    ],
+    "era": "战国",
+    "period": "战国",
+    "roles": [
+      "思想家"
+    ],
+    "facts": [
+      "韩国公子",
+      "法家代表人物"
+    ],
+    "tags": [
+      "法家代表人物"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "白起",
+    "id": "cn45",
+    "aliases": [
+      "武安君"
+    ],
+    "era": "战国",
+    "period": "战国",
+    "roles": [
+      "将领"
+    ],
+    "facts": [
+      "秦国名将",
+      "指挥长平之战"
+    ],
+    "tags": [
+      "指挥长平之战"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "廉颇",
+    "id": "cn46",
+    "aliases": [],
+    "era": "战国",
+    "period": "战国",
+    "roles": [
+      "将领"
+    ],
+    "facts": [
+      "赵国名将",
+      "负荆请罪"
+    ],
+    "tags": [
+      "负荆请罪"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "蔺相如",
+    "id": "cn47",
+    "aliases": [],
+    "era": "战国",
+    "period": "战国",
+    "roles": [
+      "外交家"
+    ],
+    "facts": [
+      "赵国大臣",
+      "完璧归赵"
+    ],
+    "tags": [
+      "完璧归赵"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "荆轲",
+    "id": "cn48",
+    "aliases": [],
+    "era": "战国",
+    "period": "战国",
+    "roles": [
+      "刺客"
+    ],
+    "facts": [
+      "受燕太子丹所托",
+      "图穷匕见"
+    ],
+    "tags": [
+      "图穷匕见"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "李斯",
+    "id": "cn49",
+    "aliases": [],
+    "era": "秦朝",
+    "period": "秦朝",
+    "roles": [
+      "丞相"
+    ],
+    "facts": [
+      "参与统一文字",
+      "上书《谏逐客书》"
+    ],
+    "tags": [
+      "上书《谏逐客书》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "韩信",
+    "id": "cn50",
+    "aliases": [
+      "淮阴侯"
+    ],
+    "era": "西汉",
+    "period": "西汉",
+    "roles": [
+      "将领"
+    ],
+    "facts": [
+      "辅佐刘邦",
+      "背水一战"
+    ],
+    "tags": [
+      "背水一战"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "张良",
+    "id": "cn51",
+    "aliases": [
+      "张子房"
+    ],
+    "era": "西汉",
+    "period": "西汉",
+    "roles": [
+      "谋士"
+    ],
+    "facts": [
+      "汉初三杰之一",
+      "受封留侯"
+    ],
+    "tags": [
+      "受封留侯"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "萧何",
+    "id": "cn52",
+    "aliases": [],
+    "era": "西汉",
+    "period": "西汉",
+    "roles": [
+      "丞相"
+    ],
+    "facts": [
+      "为刘邦保障后勤",
+      "举荐韩信"
+    ],
+    "tags": [
+      "举荐韩信"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "吕雉",
+    "id": "cn53",
+    "aliases": [
+      "吕后"
+    ],
+    "era": "西汉",
+    "period": "西汉",
+    "roles": [
+      "皇后",
+      "政治家"
+    ],
+    "facts": [
+      "汉高祖皇后",
+      "曾临朝称制"
+    ],
+    "tags": [
+      "曾临朝称制"
+    ],
+    "gender": "女"
+  },
+  {
+    "name": "张骞",
+    "id": "cn54",
+    "aliases": [
+      "博望侯"
+    ],
+    "era": "西汉",
+    "period": "西汉",
+    "roles": [
+      "外交家"
+    ],
+    "facts": [
+      "奉汉武帝之命出使",
+      "开拓通往西域的道路"
+    ],
+    "tags": [
+      "开拓通往西域的道路"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "卫青",
+    "id": "cn55",
+    "aliases": [],
+    "era": "西汉",
+    "period": "西汉",
+    "roles": [
+      "将领"
+    ],
+    "facts": [
+      "官至大将军",
+      "多次北击匈奴"
+    ],
+    "tags": [
+      "多次北击匈奴"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "霍去病",
+    "id": "cn56",
+    "aliases": [],
+    "era": "西汉",
+    "period": "西汉",
+    "roles": [
+      "将领"
+    ],
+    "facts": [
+      "受封冠军侯",
+      "封狼居胥"
+    ],
+    "tags": [
+      "封狼居胥"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "王昭君",
+    "id": "cn57",
+    "aliases": [
+      "王嫱"
+    ],
+    "era": "西汉",
+    "period": "西汉",
+    "roles": [
+      "宫女"
+    ],
+    "facts": [
+      "汉元帝时期出塞",
+      "嫁给呼韩邪单于"
+    ],
+    "tags": [
+      "嫁给呼韩邪单于"
+    ],
+    "gender": "女"
+  },
+  {
+    "name": "蔡伦",
+    "id": "cn58",
+    "aliases": [],
+    "era": "东汉",
+    "period": "东汉",
+    "roles": [
+      "宦官"
+    ],
+    "facts": [
+      "曾任尚方令",
+      "改进造纸术"
+    ],
+    "tags": [
+      "改进造纸术"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "张衡",
+    "id": "cn59",
+    "aliases": [],
+    "era": "东汉",
+    "period": "东汉",
+    "roles": [
+      "科学家",
+      "文学家"
+    ],
+    "facts": [
+      "曾任太史令",
+      "制作候风地动仪"
+    ],
+    "tags": [
+      "制作候风地动仪"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "班昭",
+    "id": "cn60",
+    "aliases": [
+      "曹大家"
+    ],
+    "era": "东汉",
+    "period": "东汉",
+    "roles": [
+      "史学家"
+    ],
+    "facts": [
+      "参与续写《汉书》",
+      "著有《女诫》"
+    ],
+    "tags": [
+      "著有《女诫》"
+    ],
+    "gender": "女"
+  },
+  {
+    "name": "华佗",
+    "id": "cn61",
+    "aliases": [
+      "元化"
+    ],
+    "era": "东汉",
+    "period": "东汉",
+    "roles": [
+      "医学家"
+    ],
+    "facts": [
+      "擅长外科",
+      "相传创编五禽戏"
+    ],
+    "tags": [
+      "相传创编五禽戏"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "关羽",
+    "id": "cn62",
+    "aliases": [
+      "关云长"
+    ],
+    "era": "蜀汉",
+    "period": "蜀汉",
+    "roles": [
+      "将领"
+    ],
+    "facts": [
+      "镇守荆州",
+      "水淹七军"
+    ],
+    "tags": [
+      "水淹七军"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "张飞",
+    "id": "cn63",
+    "aliases": [
+      "张翼德"
+    ],
+    "era": "蜀汉",
+    "period": "蜀汉",
+    "roles": [
+      "将领"
+    ],
+    "facts": [
+      "跟随刘备",
+      "当阳长坂拒敌"
+    ],
+    "tags": [
+      "当阳长坂拒敌"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "赵云",
+    "id": "cn64",
+    "aliases": [
+      "赵子龙"
+    ],
+    "era": "蜀汉",
+    "period": "蜀汉",
+    "roles": [
+      "将领"
+    ],
+    "facts": [
+      "常山人",
+      "长坂救幼主"
+    ],
+    "tags": [
+      "长坂救幼主"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "周瑜",
+    "id": "cn65",
+    "aliases": [
+      "周公瑾"
+    ],
+    "era": "东汉末年",
+    "period": "东汉末年",
+    "roles": [
+      "将领"
+    ],
+    "facts": [
+      "辅佐孙权",
+      "赤壁之战统兵抗曹"
+    ],
+    "tags": [
+      "赤壁之战统兵抗曹"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "曹植",
+    "id": "cn66",
+    "aliases": [
+      "曹子建"
+    ],
+    "era": "曹魏",
+    "period": "曹魏",
+    "roles": [
+      "诗人"
+    ],
+    "facts": [
+      "建安文学代表人物",
+      "著有《洛神赋》"
+    ],
+    "tags": [
+      "著有《洛神赋》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "王羲之",
+    "id": "cn67",
+    "aliases": [
+      "王右军"
+    ],
+    "era": "东晋",
+    "period": "东晋",
+    "roles": [
+      "书法家"
+    ],
+    "facts": [
+      "被称为书圣",
+      "代表作《兰亭序》"
+    ],
+    "tags": [
+      "代表作《兰亭序》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "陶渊明",
+    "id": "cn68",
+    "aliases": [
+      "陶潜"
+    ],
+    "era": "东晋",
+    "period": "东晋",
+    "roles": [
+      "诗人"
+    ],
+    "facts": [
+      "曾任彭泽县令",
+      "写下《桃花源记》"
+    ],
+    "tags": [
+      "写下《桃花源记》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "祖冲之",
+    "id": "cn69",
+    "aliases": [],
+    "era": "南北朝",
+    "period": "南北朝",
+    "roles": [
+      "数学家"
+    ],
+    "facts": [
+      "制定大明历",
+      "推算圆周率"
+    ],
+    "tags": [
+      "推算圆周率"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "隋文帝",
+    "id": "cn70",
+    "aliases": [
+      "杨坚"
+    ],
+    "era": "隋朝",
+    "period": "隋朝",
+    "roles": [
+      "皇帝"
+    ],
+    "facts": [
+      "建立隋朝",
+      "灭陈统一南北"
+    ],
+    "tags": [
+      "灭陈统一南北"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "隋炀帝",
+    "id": "cn71",
+    "aliases": [
+      "杨广"
+    ],
+    "era": "隋朝",
+    "period": "隋朝",
+    "roles": [
+      "皇帝"
+    ],
+    "facts": [
+      "多次征高句丽",
+      "大规模开凿运河"
+    ],
+    "tags": [
+      "大规模开凿运河"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "唐高祖",
+    "id": "cn72",
+    "aliases": [
+      "李渊"
+    ],
+    "era": "唐朝",
+    "period": "唐朝",
+    "roles": [
+      "皇帝"
+    ],
+    "facts": [
+      "太原起兵",
+      "唐朝开国皇帝"
+    ],
+    "tags": [
+      "唐朝开国皇帝"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "魏征",
+    "id": "cn73",
+    "aliases": [
+      "魏徵"
+    ],
+    "era": "唐朝",
+    "period": "唐朝",
+    "roles": [
+      "政治家"
+    ],
+    "facts": [
+      "辅佐唐太宗",
+      "以直言进谏著称"
+    ],
+    "tags": [
+      "以直言进谏著称"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "玄奘",
+    "id": "cn74",
+    "aliases": [
+      "唐三藏"
+    ],
+    "era": "唐朝",
+    "period": "唐朝",
+    "roles": [
+      "僧人"
+    ],
+    "facts": [
+      "西行求法",
+      "主持翻译佛经"
+    ],
+    "tags": [
+      "主持翻译佛经"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "唐玄宗",
+    "id": "cn75",
+    "aliases": [
+      "李隆基"
+    ],
+    "era": "唐朝",
+    "period": "唐朝",
+    "roles": [
+      "皇帝"
+    ],
+    "facts": [
+      "开元盛世",
+      "在位时爆发安史之乱"
+    ],
+    "tags": [
+      "在位时爆发安史之乱"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "杨玉环",
+    "id": "cn76",
+    "aliases": [
+      "杨贵妃"
+    ],
+    "era": "唐朝",
+    "period": "唐朝",
+    "roles": [
+      "贵妃"
+    ],
+    "facts": [
+      "曾为寿王妃",
+      "死于马嵬驿"
+    ],
+    "tags": [
+      "死于马嵬驿"
+    ],
+    "gender": "女"
+  },
+  {
+    "name": "王维",
+    "id": "cn77",
+    "aliases": [
+      "王摩诘"
+    ],
+    "era": "唐朝",
+    "period": "唐朝",
+    "roles": [
+      "诗人",
+      "画家"
+    ],
+    "facts": [
+      "擅长山水田园诗",
+      "写下《山居秋暝》"
+    ],
+    "tags": [
+      "写下《山居秋暝》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "白居易",
+    "id": "cn78",
+    "aliases": [
+      "白乐天"
+    ],
+    "era": "唐朝",
+    "period": "唐朝",
+    "roles": [
+      "诗人"
+    ],
+    "facts": [
+      "曾任江州司马",
+      "写下《琵琶行》"
+    ],
+    "tags": [
+      "写下《琵琶行》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "韩愈",
+    "id": "cn79",
+    "aliases": [
+      "韩昌黎"
+    ],
+    "era": "唐朝",
+    "period": "唐朝",
+    "roles": [
+      "文学家"
+    ],
+    "facts": [
+      "倡导古文运动",
+      "著有《师说》"
+    ],
+    "tags": [
+      "著有《师说》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "李商隐",
+    "id": "cn80",
+    "aliases": [
+      "李义山"
+    ],
+    "era": "唐朝",
+    "period": "唐朝",
+    "roles": [
+      "诗人"
+    ],
+    "facts": [
+      "晚唐诗人",
+      "代表作《锦瑟》"
+    ],
+    "tags": [
+      "代表作《锦瑟》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "李煜",
+    "id": "cn81",
+    "aliases": [
+      "李后主"
+    ],
+    "era": "南唐",
+    "period": "南唐",
+    "roles": [
+      "词人",
+      "君主"
+    ],
+    "facts": [
+      "亡国后被俘",
+      "写下《虞美人》"
+    ],
+    "tags": [
+      "写下《虞美人》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "赵匡胤",
+    "id": "cn82",
+    "aliases": [
+      "宋太祖"
+    ],
+    "era": "北宋",
+    "period": "北宋",
+    "roles": [
+      "皇帝"
+    ],
+    "facts": [
+      "陈桥兵变",
+      "北宋开国皇帝"
+    ],
+    "tags": [
+      "北宋开国皇帝"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "包拯",
+    "id": "cn83",
+    "aliases": [
+      "包青天"
+    ],
+    "era": "北宋",
+    "period": "北宋",
+    "roles": [
+      "官员"
+    ],
+    "facts": [
+      "以清廉著称",
+      "曾任开封府长官"
+    ],
+    "tags": [
+      "曾任开封府长官"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "范仲淹",
+    "id": "cn84",
+    "aliases": [
+      "范文正"
+    ],
+    "era": "北宋",
+    "period": "北宋",
+    "roles": [
+      "政治家",
+      "文学家"
+    ],
+    "facts": [
+      "主持庆历新政",
+      "写下《岳阳楼记》"
+    ],
+    "tags": [
+      "写下《岳阳楼记》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "王安石",
+    "id": "cn85",
+    "aliases": [
+      "王介甫"
+    ],
+    "era": "北宋",
+    "period": "北宋",
+    "roles": [
+      "丞相",
+      "文学家"
+    ],
+    "facts": [
+      "主持熙宁变法",
+      "写下《泊船瓜洲》"
+    ],
+    "tags": [
+      "写下《泊船瓜洲》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "司马光",
+    "id": "cn86",
+    "aliases": [
+      "司马君实"
+    ],
+    "era": "北宋",
+    "period": "北宋",
+    "roles": [
+      "史学家",
+      "政治家"
+    ],
+    "facts": [
+      "反对王安石变法",
+      "主持编纂《资治通鉴》"
+    ],
+    "tags": [
+      "主持编纂《资治通鉴》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "苏轼",
+    "id": "cn87",
+    "aliases": [
+      "苏东坡"
+    ],
+    "era": "北宋",
+    "period": "北宋",
+    "roles": [
+      "诗人",
+      "词人",
+      "文学家"
+    ],
+    "facts": [
+      "曾被贬黄州",
+      "写下《赤壁赋》"
+    ],
+    "tags": [
+      "写下《赤壁赋》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "沈括",
+    "id": "cn88",
+    "aliases": [],
+    "era": "北宋",
+    "period": "北宋",
+    "roles": [
+      "科学家"
+    ],
+    "facts": [
+      "记录活字印刷术",
+      "著有《梦溪笔谈》"
+    ],
+    "tags": [
+      "著有《梦溪笔谈》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "李清照",
+    "id": "cn89",
+    "aliases": [
+      "易安居士"
+    ],
+    "era": "南宋",
+    "period": "南宋",
+    "roles": [
+      "词人"
+    ],
+    "facts": [
+      "经历靖康之变",
+      "代表作《声声慢》"
+    ],
+    "tags": [
+      "代表作《声声慢》"
+    ],
+    "gender": "女"
+  },
+  {
+    "name": "辛弃疾",
+    "id": "cn90",
+    "aliases": [
+      "辛幼安"
+    ],
+    "era": "南宋",
+    "period": "南宋",
+    "roles": [
+      "词人",
+      "将领"
+    ],
+    "facts": [
+      "主张抗金",
+      "号稼轩"
+    ],
+    "tags": [
+      "号稼轩"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "陆游",
+    "id": "cn91",
+    "aliases": [
+      "陆放翁"
+    ],
+    "era": "南宋",
+    "period": "南宋",
+    "roles": [
+      "诗人"
+    ],
+    "facts": [
+      "主张恢复中原",
+      "写下《示儿》"
+    ],
+    "tags": [
+      "写下《示儿》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "文天祥",
+    "id": "cn92",
+    "aliases": [
+      "文丞相"
+    ],
+    "era": "南宋",
+    "period": "南宋",
+    "roles": [
+      "丞相",
+      "诗人"
+    ],
+    "facts": [
+      "抗元被俘",
+      "写下《过零丁洋》"
+    ],
+    "tags": [
+      "写下《过零丁洋》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "忽必烈",
+    "id": "cn93",
+    "aliases": [
+      "元世祖"
+    ],
+    "era": "元朝",
+    "period": "元朝",
+    "roles": [
+      "皇帝"
+    ],
+    "facts": [
+      "蒙古族",
+      "改国号为大元"
+    ],
+    "tags": [
+      "改国号为大元"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "朱棣",
+    "id": "cn94",
+    "aliases": [
+      "明成祖"
+    ],
+    "era": "明朝",
+    "period": "明朝",
+    "roles": [
+      "皇帝"
+    ],
+    "facts": [
+      "靖难之役",
+      "迁都北京"
+    ],
+    "tags": [
+      "迁都北京"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "王阳明",
+    "id": "cn95",
+    "aliases": [
+      "王守仁"
+    ],
+    "era": "明朝",
+    "period": "明朝",
+    "roles": [
+      "思想家"
+    ],
+    "facts": [
+      "平定宁王之乱",
+      "提出知行合一"
+    ],
+    "tags": [
+      "提出知行合一"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "李时珍",
+    "id": "cn96",
+    "aliases": [],
+    "era": "明朝",
+    "period": "明朝",
+    "roles": [
+      "医学家"
+    ],
+    "facts": [
+      "长期研究药物",
+      "编撰《本草纲目》"
+    ],
+    "tags": [
+      "编撰《本草纲目》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "徐霞客",
+    "id": "cn97",
+    "aliases": [
+      "徐弘祖"
+    ],
+    "era": "明朝",
+    "period": "明朝",
+    "roles": [
+      "旅行家"
+    ],
+    "facts": [
+      "考察岩溶地貌",
+      "留下大量游记"
+    ],
+    "tags": [
+      "留下大量游记"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "曹雪芹",
+    "id": "cn98",
+    "aliases": [
+      "曹霑"
+    ],
+    "era": "清朝",
+    "period": "清朝",
+    "roles": [
+      "作家"
+    ],
+    "facts": [
+      "号雪芹",
+      "创作《红楼梦》"
+    ],
+    "tags": [
+      "创作《红楼梦》"
+    ],
+    "gender": "男"
+  },
+  {
+    "name": "慈禧太后",
+    "id": "cn99",
+    "aliases": [
+      "慈禧"
+    ],
+    "era": "清朝",
+    "period": "清朝",
+    "roles": [
+      "太后",
+      "政治家"
+    ],
+    "facts": [
+      "同治帝生母",
+      "曾垂帘听政"
+    ],
+    "tags": [
+      "曾垂帘听政"
+    ],
+    "gender": "女"
+  }
+],()=>String(++uid),null,'',savedGames)
+async function fetch(url,options={}){
+  let status=200,data
+  await routes.get((options.method||'GET')+' '+url)(
+    {body:JSON.parse(options.body||'{}'),params:{},judge:options.headers?.["X-DeepSeek-Key"]?window.historyJudge.bind(null,options.headers["X-DeepSeek-Key"]):null},
+    {status(n){status=n;return this},json(value){data=value}}
+  )
+  if(data?.gameId||options.body){
+    const g=savedGames.get(data?.gameId||JSON.parse(options.body).gameId)
+    if(g)try{window.historyStore.setItem('offlineGame',JSON.stringify(g.status==='playing'?g:null))}catch{}
+  }
+  return {ok:status===200,json:async()=>data}
+}
+const $ = (id) => document.getElementById(id);
+let rivals=0,locked=false;
+let gameId = null, maxTurns = 20, turns = 0, hintsUsed = 0, busy = false;
+const labels = { yes: '是', no: '不是', partial: '部分正确', uncertain: '存在争议', unknown: '资料不足', invalid: '换个问法' };
+const el = {
+  status: $('ai-status'), difficulty: $('difficulty'), start: $('start-btn'), remaining: $('remaining'), progress: $('progress'), hintCount: $('hint-count'), hint: $('hint-btn'), giveup: $('giveup-btn'), state: $('game-state'), welcome: $('welcome'), history: $('history'), askForm: $('ask-form'), question: $('question'), turnLabel: $('turn-label'), guessArea: $('guess-area'), guessForm: $('guess-form'), guess: $('guess'), result: $('result-panel'), toast: $('toast')
+};
+async function api(url, body={}) { const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',...(key&&url==='/api/ask'?{'X-DeepSeek-Key':key}:{})},body:JSON.stringify(body)}); const d=await r.json(); if(!r.ok) throw new Error(d.error||'请求失败'); return d; }
+function toast(message){el.toast.textContent=message;el.toast.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.toast.classList.remove('show'),3200)}
+function setBusy(value){busy=value;el.start.disabled=value;el.hint.disabled=value||!gameId||hintsUsed>=limit;el.giveup.disabled=value||!gameId;el.question.disabled=value||locked||turns>=maxTurns;el.turnLabel.disabled=el.question.disabled;el.guessForm.querySelector("button").disabled=value}
+function updateStats(){el.remaining.textContent=`${Math.max(0,maxTurns-turns)} / ${maxTurns}`;el.progress.style.width=`${100-turns/maxTurns*100}%`;el.hintCount.textContent=`${limit-hintsUsed} / ${limit}`;el.turnLabel.textContent=`${locked?'已封盘':turns>=maxTurns?"已用完":"第 "+(turns+1)+" 问"}`;el.hint.disabled=busy||!gameId||hintsUsed>=limit;el.giveup.disabled=busy||!gameId;}
+function showGame(){$("play").hidden=false;el.welcome.classList.add('hidden');el.result.classList.add('hidden');el.history.classList.remove('hidden');el.askForm.classList.remove('hidden');el.guessArea.classList.remove('hidden');el.state.textContent='推理进行中';el.question.focus()}
+const sources=new Map([
+ ['local','本地题库'],['deepseek','DeepSeek'],['fallback','AI 异常，已回退本地'],
+ ['remote','其他远程模型'],['unknown','来源未知']
+])
+function sourceBadge(entry){
+ const code=sources.has(entry.source)?entry.source:'unknown'
+ const badge=document.createElement('span')
+ badge.className='source source-'+code
+ badge.textContent=sources.get(code)
+ return badge
+}
+function addTurn(entry){const node=document.createElement('div');node.className='turn';const number=document.createElement('div');number.className='turn-number';number.textContent=entry.turn;const content=document.createElement('div');content.className='turn-content';const q=document.createElement('div');q.className='question-text';q.textContent=entry.question;const line=document.createElement('div');line.className='answer-line';const verdict=document.createElement('span');verdict.className=`verdict ${entry.verdict}`;verdict.textContent=labels[entry.verdict]||entry.verdict;line.append(verdict,sourceBadge(entry));content.append(q,line);node.append(number,content);el.history.append(node);el.history.scrollTop=el.history.scrollHeight;}
+function endGame(data, won){
+ const draw=won&&data.history.locked
+ const rank=rivals?(draw?'平局':won?'抢先猜中':'挑战失败'):''
+ won=won&&!draw
+ const score=won?modes[level].points-turns*20-hintsUsed*150:0
+ records.unshift({date:new Date().toLocaleString(),name:data.answer,won,draw,rank,bots:data.history.rivals,score,turns,hintsUsed,level,log:data.history.log,guess:data.correct===undefined?'放弃':el.guess.value.trim()})
+ save('matches',records)
+ save('current',null)
+ gameId=null;$("play").hidden=true;el.askForm.classList.add('hidden');el.guessArea.classList.add('hidden');el.result.classList.remove('hidden');el.history.classList.add('hidden');el.state.textContent='本局已结束';el.hint.disabled=true;el.giveup.disabled=true;const facts=(data.reveal?.facts||[]).slice(0,4).map(x=>`<div>· ${escapeHtml(x)}</div>`).join('');el.result.innerHTML=`<div class="result-symbol">${draw?'和':won?'胜':'史'}</div><h3>${rank||(won?'猜中了！':'谜底揭晓')}</h3><p>${score} 分 · ${turns} 问 · ${hintsUsed} 提示 · ${streak()} 连胜</p><h3 style="color:var(--gold);margin-top:4px">${escapeHtml(data.answer)}</h3><div class="reveal-facts"><div>所处时代：${escapeHtml(data.reveal?.era||'—')}</div><div>主要身份：${escapeHtml((data.reveal?.roles||[]).join('、'))}</div>${facts}</div>${review(data.history.rivals)}<button id="again-btn" class="btn btn-primary">再玩一局</button>`;$('again-btn').addEventListener('click',startGame);el.result.append(home);}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function startGame(){if(busy)return;setBusy(true);try{const d=await api('/api/new-game',{difficulty:level,rivals,recent:records.slice(0,10).map(r=>r.name)});gameId=d.gameId;maxTurns=d.maxTurns;turns=0;hintsUsed=0;el.history.innerHTML='';el.question.value='';el.guess.value='';el.result.classList.add('hidden');el.history.classList.remove('hidden');race(d.history);showGame();updateStats();save('current',gameId);intro([]);}catch(e){toast(e.message)}finally{setBusy(false);updateStats()}}
+el.start.addEventListener('click',startGame);
+el.askForm.addEventListener('submit',async e=>{e.preventDefault();if(busy||!gameId)return;const question=el.question.value.trim();if(!question)return;setBusy(true);el.state.textContent='正在判定…';try{const d=await api('/api/ask',{gameId,question});if(d.result.message){clue(d.result.message,d.result);return}race(d.history);addTurn(d.result);picks(d.history.log);turns=d.history.turns;el.question.value='';updateStats();if(turns>=maxTurns){el.question.disabled=true;toast('提问次数已用完，请提交最终猜测或揭晓答案。')}}catch{toast('提问未完成，请稍后重试。')}finally{setBusy(false);updateStats();el.state.textContent=modes[level].name+" · 推理中";el.question.focus()}});
+el.guessForm.addEventListener('submit',async e=>{e.preventDefault();if(busy||!gameId)return;const guess=el.guess.value.trim();if(!guess){toast('先输入一个人物姓名。');return}setBusy(true);try{const d=await api('/api/guess',{gameId,guess});endGame(d,d.correct)}catch(e){toast(e.message)}finally{setBusy(false)}});
+el.hint.addEventListener('click',async()=>{if(busy||!gameId)return;setBusy(true);try{const d=await api('/api/hint',{gameId});hintsUsed=d.hintsUsed;clue(`提示 ${hintsUsed}/${limit}：${d.hint}`)}catch(e){toast(e.message)}finally{setBusy(false);updateStats();el.state.textContent=modes[level].name+" · 推理中";el.question.focus()}});
+el.giveup.addEventListener('click',async()=>{if(busy||!gameId)return;if(!confirm('确定要揭晓答案并结束本局吗？'))return;setBusy(true);try{const d=await api('/api/give-up',{gameId});endGame(d,false)}catch(e){toast(e.message)}finally{setBusy(false)}});
+
+const home=document.createElement('button')
+home.textContent='更换难度'
+home.onclick=()=>{el.result.classList.add('hidden');el.welcome.classList.remove('hidden')}
+function clue(message,entry){
+  const p=document.createElement('p')
+  p.className='clue'
+  p.textContent=message
+  if(entry)p.append(sourceBadge(entry))
+  el.history.append(p)
+  el.history.scrollTop=el.history.scrollHeight
+}
+const modes={
+ easy:{name:'入门',points:1000,hints:3,buttons:['TA 是男性吗？','TA 是皇帝吗？','TA 是唐朝以前的人吗？','TA 是文人吗？']},
+ normal:{name:'标准',points:1500,hints:2,buttons:['TA 生活在宋朝以前吗？','TA 是武将吗？']},
+ hard:{name:'进阶',points:2000,hints:1,buttons:[]}
+}
+let level='normal',limit=2,key='',configured=false
+function read(k){try{return JSON.parse(window.historyStore.getItem('shimi:'+k))}catch{return null}}
+function save(k,v){try{window.historyStore.setItem('shimi:'+k,JSON.stringify(v))}catch{toast('浏览器存储不可用，无法保存新记录')}}
+const records=read('matches')||[]
+function streak(){
+ const stop=records.findIndex(r=>!r.won)
+ return stop<0?records.length:stop
+}
+function select(d){
+ level=d
+ const m=modes[d]
+ limit=m.hints
+ $('mode').textContent='99 人图鉴 · '+m.buttons.length+' 个快捷问题 · '+(rivals?'同题竞速，无提示':limit+' 次提示')
+ for(const b of el.difficulty.children)b.setAttribute('aria-pressed',String(b.value===d))
+}
+for(const b of el.difficulty.children)b.onclick=()=>select(b.value)
+function arena(count){
+ rivals=count
+ for(const b of $('arena').children)b.setAttribute('aria-pressed',String(Number(b.value)===count))
+ select(level)
+}
+for(const b of $('arena').children)b.onclick=()=>arena(Number(b.value))
+function review(bots){
+ return (bots||[]).map(b=>`<details><summary>${escapeHtml(b.name)} · 剩 ${Number(b.left)} 人</summary>${(b.trace||[]).map(t=>'<p>'+escapeHtml(t)+'</p>').join('')}</details>`).join('')
+}
+function race(g){
+ const bots=g.rivals||[]
+ arena(bots.length)
+ locked=!!g.locked
+ el.hint.hidden=!!rivals
+ $('race').hidden=!rivals
+ $('race').innerHTML=bots.map(b=>`<span>◆ ${escapeHtml(b.name)}　${b.left===1?'已锁定':'剩 '+Number(b.left)+' 人'}</span>`).join('')+(locked?'<strong>最后抢答！猜中可打平</strong>':'')
+ if(locked)el.guess.focus()
+}
+select(level)
+function picks(log){
+ $('picks').innerHTML='';if(locked)return
+ for(const text of modes[level].buttons){
+  if(log.some(x=>x.question===text))continue
+  const b=document.createElement('button')
+  b.type='button';b.textContent=text
+  b.onclick=()=>{if(!el.question.disabled){el.question.value=text;el.askForm.requestSubmit()}}
+  $('picks').append(b)
+ }
+}
+function intro(log){
+ el.state.textContent=modes[level].name+' · 推理中'
+ clue(rivals?'每问一步，AI 同步排除。抢在对手锁定前猜中！':'神秘人已现身。请用是非题推断 TA 的身份。')
+ for(const x of log)x.hint?clue('✦ '+x.hint):addTurn(x)
+ picks(log)
+}
+$('stats').onclick=()=>{
+ const wins=records.filter(r=>r.won)
+ const top=[...wins].sort((a,b)=>b.score-a.score).slice(0,5)
+ const badges=[['初露锋芒',wins.length],['五问破局',wins.some(r=>r.turns<=5)],['独立推理',wins.some(r=>!r.hintsUsed)],['进阶通关',wins.some(r=>r.level==='hard')]]
+ $('records').innerHTML=`<p>${wins.length} 胜 / ${records.length} 局　${streak()} 连胜　收集 ${new Set(wins.map(r=>r.name)).size}/99</p>
+ ${badges.map(([name,on])=>`<span class="${on?'earned':'locked'}">${on?'◆':'◇'} ${name}</span>`).join('')}
+ <h3>个人最高分 · TOP 5</h3>
+ ${top.map((r,i)=>`<div class="row"><b>${i+1}　${escapeHtml(r.name)}</b>${modes[r.level].name} · ${r.turns} 问 <strong>${r.score} 分</strong></div>`).join('')||'赢下一局，即可上榜。'}
+ <h3>逐局复盘</h3>${records.map(r=>`<details><summary>${r.rank||(r.won?'胜':'负')} · ${escapeHtml(r.name)} · ${modes[r.level].name} · ${r.score} 分 <small>${escapeHtml(r.date)}</small></summary>
+ ${r.log.map(x=>x.hint?'<p>✦ '+escapeHtml(x.hint)+'</p>':`<p>${escapeHtml(x.question)}　<b>${labels[x.verdict]}</b> <span class="source ${x.source==='fallback'?'source-fallback':''}">${sources.get(x.source)||sources.get('unknown')}</span></p>`).join('')}
+ 最终作答　${escapeHtml(r.guess)}${review(r.bots)}</details>`).join('')||'暂无记录'}`
+ $('board').showModal()
+}
+el.status.onclick=()=>{
+ const offline=location.protocol==='file:'&&!globalThis.historyJudge
+ $('info').textContent=offline?'离线版只使用题库。请双击「启动游戏.command」，在打开的网页中接入 DeepSeek。':configured?'已使用服务器配置的模型。': '密钥仅在本页使用，刷新即清除。问题和目标档案将发送至 DeepSeek，可能产生费用。留空提交可切回题库。'
+ $('connect').hidden=offline||configured
+ $('settings').showModal()
+}
+$('connect').onsubmit=e=>{
+ e.preventDefault()
+ const value=$('key').value.trim()
+ if(value&&!/^sk-[\w-]+$/.test(value)){ $('info').textContent='请检查密钥格式，应以 sk- 开头。';return }
+ key=value
+ $('key').value=''
+ el.status.textContent=key?'DeepSeek · 优先':'接入 DeepSeek'
+ $('settings').close()
+}
+async function init(){
+ setBusy(true)
+ try{
+  const c=await (await fetch('/api/config')).json()
+  configured=c.aiConfigured
+  el.status.textContent=configured?c.model:'接入 DeepSeek'
+  const id=read('current')
+  if(id){
+   const g=await api('/api/resume',{gameId:id})
+   if(g.status==='playing'){
+    gameId=id;turns=g.turns;maxTurns=g.maxTurns;hintsUsed=g.hintsUsed
+    race(g);select(g.difficulty);showGame();intro(g.log);updateStats()
+   }
+  }
+ }catch(e){toast(e.message)}
+ finally{setBusy(false)}
+}
+init()
+})();</script><script>document.querySelector('#settings a').onclick=e=>{e.preventDefault();window.utools.shellOpenExternal('https://platform.deepseek.com/api_keys')}</script></body></html>
